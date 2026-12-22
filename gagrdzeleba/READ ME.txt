@@ -1,0 +1,19 @@
+YOUR CHRISTMAS WEBSITE
+
+See it: unzip, then double-click index.html (needs internet for the fonts).
+
+Change photos (folder "images", keep the exact same names):
+  memory.jpg               the big film photo (landscape works best)
+  photo1.jpg - photo4.jpg  the four polaroids (square-ish)
+  tree01.jpg - tree15.jpg  the Christmas tree, top to bottom (square-ish)
+Photos are cropped to fit automatically. iPhone .HEIC files must be saved as JPG first.
+
+Change words or the song: open config.js with Notepad / TextEdit.
+
+Send it to your partner (free):
+  1. Go to https://app.netlify.com/drop
+  2. Drag the whole "christmas-website" folder onto the page
+  3. Create a free account to keep the link, then send the link
+The YouTube video plays inside the page once it's online. When you open the file
+on your own computer, clicking it opens YouTube instead. That is expected.
+Anyone who has the link can see your photos, so share it only with your partner.

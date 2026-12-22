@@ -1,0 +1,152 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#4b0b02;transition:background .8s}
+body.final{background:#800a01}
+body{font-family:'Gilda Display',Georgia,serif;color:#f8ead6;-webkit-tap-highlight-color:transparent}
+#snow{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;pointer-events:none}
+body.final #snow{opacity:1}
+/* The page is drawn on a 1920x960 stage (960x1700 on phones) and scaled to fit */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:960px;transform-origin:0 0}
+.scene{position:absolute;inset:0;transition:opacity .6s}
+.scene.out{opacity:0;pointer-events:none}
+.scene>*,.scene .abs{position:absolute}
+svg{display:block;width:100%;height:100%;overflow:visible}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.center{left:0;width:100%;text-align:center}
+.script{font-family:'Caveat Brush','Segoe Script',cursive;font-weight:400;line-height:1.1;text-shadow:2px 3px 4px #0005}
+.next{left:50%;transform:translateX(-50%);top:862px;font-size:38px;padding:10px 40px;z-index:5}
+.next:hover{text-shadow:0 0 14px #ffd9a0}
+
+/* entrance animations: --d is the delay */
+.in{animation:var(--a,fade) var(--t,.9s) cubic-bezier(.2,.8,.3,1) var(--d,0s) both}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 60px}}
+@keyframes drop{from{opacity:0;translate:0 -60px}}
+@keyframes pop{from{opacity:0;scale:.6}}
+@keyframes up{from{translate:0 420px}}
+@keyframes fromTL{from{opacity:0;translate:-600px -300px;rotate:-12deg}}
+@keyframes fromR{from{opacity:0;translate:600px -100px;rotate:14deg}}
+
+/* cover */
+.hang{left:110px;top:0;width:380px;height:480px;transform-origin:top;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{rotate:.9deg}}
+.corner{right:8px;bottom:0;width:505px;height:233px}
+.cover h1{top:125px;font-size:122px;rotate:-1deg}
+.gift{left:755px;top:280px;width:420px;height:440px;filter:drop-shadow(0 12px 14px #0006)}
+.gift svg{animation:breathe 2.4s ease-in-out infinite}
+.gift:hover svg{animation:wiggle .6s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.035}}
+@keyframes wiggle{25%{rotate:-3deg}75%{rotate:3deg}}
+.hint{top:768px;font-size:28px}
+
+/* gifts menu */
+.menu h1{top:150px;font-size:104px}
+.tile{top:360px;width:240px;height:340px}
+.tile i{display:block;height:230px;transition:scale .25s}
+.tile:hover i,.tile:focus-visible i{scale:1.09}
+.tile span{display:block;margin-top:44px;font-size:30px}
+.t1{left:495px}.t2{left:840px}.t3{left:1155px}
+.t1 i{padding:30px 10px;rotate:-5deg}.t3 i{padding:0 28px}
+
+/* letter */
+.flk1{left:-10px;top:-20px;width:390px;height:390px}
+.flk2{right:-10px;bottom:-30px;width:390px;height:390px;scale:-1}
+.paper{left:505px;top:150px;width:890px;height:620px;background:#fff;box-shadow:0 18px 40px #0008;rotate:-7deg}
+.paper.back{background:#d9d6d3;rotate:1deg;left:525px;top:175px;height:590px}
+.paper.mid{background:#eeecea;rotate:-3deg;left:512px;top:165px}
+.note{left:520px;top:235px;width:860px;rotate:-7deg;text-align:center;color:#5c1008}
+.note h2{font:400 100px/1.2 'Pinyon Script',cursive;text-shadow:2px 3px 2px #5c100840}
+.note p{font:italic 400 27px/1.45 'Jost',sans-serif;padding:0 65px}
+.pbow{left:1235px;top:55px;width:215px;height:215px}
+.cat{left:405px;top:630px;width:200px;height:218px}
+
+/* memory */
+.card{left:450px;top:185px;width:775px;height:545px;background:#f8f4e8;rotate:-1.5deg;box-shadow:0 14px 30px #0007;color:#4a0d06;text-align:center}
+.card .lb{position:absolute;left:330px;top:32px;width:110px;height:82px}
+.card p{font:30px/1.45 'Times New Roman',serif;padding:142px 175px 0 55px}
+.film{left:1085px;top:258px;width:570px;height:425px;background:#080606;padding:28px 20px 22px;rotate:5deg;box-shadow:0 12px 26px #0008}
+.film b{position:absolute;top:5px;right:90px;font:700 16px sans-serif;letter-spacing:2px;color:#e8dcc0}
+.film img{width:100%;height:100%;object-fit:cover}
+.bs{left:955px;top:185px;width:370px;height:146px;z-index:2}
+.st1{left:455px;top:612px;width:105px;height:105px;rotate:-10deg;z-index:2}
+.st2{left:1050px;top:575px;width:105px;height:105px;rotate:12deg;z-index:2}
+.bulb{animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{to{filter:brightness(1.6) drop-shadow(0 0 6px #ffd58a)}}
+
+/* polaroids */
+.str{left:750px;top:-4px;width:420px;height:80px}
+.wish h1{top:85px;font-size:126px;rotate:-2deg}
+.pola{width:286px;height:336px;background:#f2efe8;padding:18px 16px 0;box-shadow:0 12px 24px #0007}
+.pola img{width:100%;height:240px;object-fit:cover}
+.p1{left:455px;top:280px;rotate:-8deg}.p2{left:698px;top:315px;rotate:2deg}.p3{left:950px;top:276px;rotate:-2deg}.p4{left:1204px;top:332px}
+.typed{left:470px;width:980px;text-align:center;font-size:28px;line-height:1.3}
+.typed span{opacity:0}.typed span.on{opacity:1}
+.wish .typed{top:710px}
+.wish .next{top:890px}
+
+/* flowers */
+.flowers h1{top:40px;font-size:70px}
+.bq{left:810px;top:175px;width:300px;height:380px}
+.sp1{left:1130px;top:230px;width:90px;height:90px}.sp2{left:700px;top:500px;width:74px;height:74px}
+.sp svg,.sparkle svg{animation:tw 1.8s ease-in-out infinite alternate}
+@keyframes tw{to{scale:.6;opacity:.6}}
+.flowers .typed{top:625px}
+
+/* song */
+.song .h{top:12px;font:400 122px/1 'Playfair Display',serif;text-shadow:2px 3px 6px #0005}
+.song .s{top:88px;font:400 122px/1.1 'Pinyon Script',cursive;text-shadow:2px 3px 6px #0006}
+.player{left:508px;top:252px;width:904px;height:496px;background:#fff;border-radius:38px;box-shadow:0 14px 30px #0007;padding:36px 74px}
+.screen{width:100%;height:100%;background:#1a0503;position:relative;display:block}
+.screen iframe,.screen img{width:100%;height:100%;border:0;object-fit:cover;display:block}
+.screen em{position:absolute;left:50%;top:50%;translate:-50% -50%;width:86px;height:60px;border-radius:16px;background:#f01d2f}
+.screen em:after{content:'';position:absolute;left:33px;top:18px;border:12px solid transparent;border-left:21px solid #fff;border-right:0}
+.gbow{left:1220px;top:220px;width:210px;height:210px}
+.disc{left:415px;top:537px;width:290px;height:290px;border-radius:50%;background:#4b0b02;padding:16px;pointer-events:none}
+.disc i{display:block;width:100%;height:100%;border-radius:50%;animation:spin 5s linear infinite;background:radial-gradient(circle,#111 0 3%,#8d342b 4% 16%,#b56a5c 17%,transparent 18%),conic-gradient(#000,#333 12%,#000 25%,#000 50%,#333 62%,#000 75%)}
+@keyframes spin{to{rotate:360deg}}
+.song p{left:480px;width:960px;top:790px;text-align:center;font:27px/1.4 'Times New Roman',serif}
+.song .next{top:892px}
+
+/* photo tree */
+.ph{width:140px;height:140px;border:5px solid #fff;object-fit:cover;box-shadow:0 4px 10px #0006}
+.top{left:910px;top:28px;width:110px;height:120px;border:0;background:none;filter:drop-shadow(0 0 22px #ffd36b)}
+.final-title{top:862px;font:400 82px/1.1 'Playfair Display',serif;text-shadow:2px 3px 6px #0006}
+
+/* ---------- phones held upright ---------- */
+.portrait{width:960px!important;height:1700px!important}
+.portrait .next{top:1550px;font-size:52px}
+.portrait .hang{left:-20px;scale:.8;transform-origin:top left}
+.portrait .corner{right:0}
+.portrait .cover h1{top:380px;font-size:120px;line-height:1.15;padding:0 80px}
+.portrait .gift{left:270px;top:780px}
+.portrait .hint{top:1280px;font-size:42px}
+.portrait .menu h1{top:230px;font-size:104px}
+.portrait .tile{left:300px;width:360px;height:360px}
+.portrait .tile i{width:240px;margin:auto}.portrait .tile span{margin-top:22px;font-size:46px}
+.portrait .t1{top:470px}.portrait .t2{top:840px}.portrait .t3{top:1230px}
+.portrait .paper{left:45px;top:400px;width:870px;height:900px;rotate:-4deg}
+.portrait .paper.mid{left:52px;top:410px;rotate:-1deg}.portrait .paper.back{left:58px;top:420px;height:880px;rotate:2deg}
+.portrait .note{left:60px;top:450px;width:840px;rotate:-4deg}
+.portrait .note h2{font-size:104px;margin-bottom:20px}.portrait .note p{font-size:39px;padding:0 55px}
+.portrait .pbow{left:735px;top:320px}.portrait .cat{left:20px;top:1215px}
+.portrait .card{left:55px;top:200px;width:850px;height:680px}
+.portrait .card .lb{left:370px}.portrait .card p{font-size:39px;padding:150px 55px 0}
+.portrait .film{left:190px;top:940px;width:640px;height:500px}
+.portrait .bs{left:560px;top:175px}.portrait .st1{left:40px;top:820px}.portrait .st2{left:780px;top:1380px}
+.portrait .str{left:270px;top:30px}.portrait .wish h1{top:140px}
+.portrait .pola{width:390px;height:450px}.portrait .pola img{height:340px}
+.portrait .p1{left:60px;top:340px}.portrait .p2{left:500px;top:370px}.portrait .p3{left:80px;top:800px}.portrait .p4{left:495px;top:830px}
+.portrait .typed{left:60px;width:840px;font-size:37px}.portrait .wish .typed{top:1310px}.portrait .wish .next{top:1590px}
+.portrait .flowers h1{top:190px;font-size:84px}
+.portrait .bq{left:240px;top:360px;width:480px;height:608px}
+.portrait .sp1{left:740px;top:500px}.portrait .sp2{left:150px;top:860px}
+.portrait .flowers .typed{top:1100px}
+.portrait .song .h{top:160px;font-size:136px}.portrait .song .s{top:265px;font-size:132px}
+.portrait .player{left:30px;top:520px;width:900px;height:540px;padding:36px}
+.portrait .gbow{left:760px;top:470px;width:190px;height:190px}
+.portrait .disc{left:10px;top:950px;width:240px;height:240px}
+.portrait .song p{left:60px;width:840px;top:1230px;font-size:39px}.portrait .song .next{top:1550px}
+.portrait .ph{width:184px;height:184px}
+.portrait .top{left:415px;top:250px;width:130px;height:140px}
+.portrait .final-title{top:1390px;font-size:84px;padding:0 40px}
+
+@media (prefers-reduced-motion:reduce){.scene *{animation-duration:.01s!important;animation-iteration-count:1!important}}
